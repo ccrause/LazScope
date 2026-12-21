@@ -466,10 +466,7 @@ begin
         {$endif}
           gatherData8();
 
-        databuf[BufferSize - 5] := time shr 24;
-        databuf[BufferSize - 4] := (time and $00FF0000) shr 16;
-        databuf[BufferSize - 3] := (time and $0000FF00) shr 8;
-        databuf[BufferSize - 2] := time and $000000FF;
+        PDWord(@databuf[BufferSize - 5])^ := time;
 
         // XOR data checksum
         b := 0;
