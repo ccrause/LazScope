@@ -616,8 +616,7 @@ begin
   if AskForNewData and not singleShot then
   begin
     SerialThread.SetCommand(cmdSendData);
-    if TriggerOptionsRadioBox.ItemIndex > 0 then
-      CancelBtn.Enabled := true;
+    CancelBtn.Enabled := TriggerOptionsRadioBox.ItemIndex > 0;
   end
   else
     RunningCheck.Checked := false;
