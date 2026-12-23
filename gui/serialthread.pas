@@ -105,9 +105,12 @@ begin
       end;
     until (i = 0) or (recv = bufRemaining) or Terminated;
 
-    if (recv < bufsize) then
+    if (bufReceived < bufsize) or (i = 0) then
     begin
-      FErrorMessage := 'Comms timeout';
+      if i = 0 then
+        FErrorMessage := 'Comms timeout'
+      else
+        FErrorMessage := 'Received incomplete data frame';
       FAbort := true;
       Synchronize(@PushError);
     end
