@@ -123,11 +123,9 @@ end;
 // Read ADC and pack data buffer
 {$if FPC_FLASHSIZE > 2048}
 procedure gatherData;
-const
-  timeout1 = 4*F_CPU div 13;
 var
   nextChannelIndex: byte;
-  i, j, timeoutcount: word;
+  i, j: word;
   // Keep these variables at end of stack
   // to serve as a bit of protection against stack/global data smashing
   lowbyte, hibyte: byte;
@@ -165,11 +163,15 @@ begin
       TCNT1 := 0;
       Break;
     end
-    else if triggerCheck(v1, v2) or (i >= timeoutcount) then
+    else if triggerCheck(v1, v2) or (i >= $FFFE) or uartDataWaiting then
     begin
       databuf[dataOffset] := (TWordAsBytes(v2).h shl 6) or (TWordAsBytes(v2).l shr 2);
       databuf[dataOffset+1] := (TWordAsBytes(v2).l and 3) shl 6;
       i := 1;
+
+      if uartDataWaiting then
+        uartReceive;
+
       Break;
     end;
 
@@ -215,15 +217,13 @@ begin
     databuf[j+1] := lowbyte;
   end;
 end;
-{$endif}
+{$endif FPC_FLASHSIZE > 2048}
 
 // Read ADC and pack data buffer
 procedure gatherData8;
-const
-  timeout1 = 4*F_CPU div 13;
 var
   nextChannelIndex: byte;
-  i, timeoutcount: word;
+  i: word;
   // Keep these variables at end of stack
   // to serve as a bit of protection against stack/global data smashing
   v1, v2: byte;
@@ -257,10 +257,12 @@ begin
       TCNT1 := 0;
       Break;
     end
-    else if triggerCheck(v1, v2) or (i >= timeoutcount) then
+    else if triggerCheck(v1, v2) or (i >= $FFFE) or uartDataWaiting then
     begin
       databuf[dataOffset] := v2;
       i := dataOffset + 1;
+      if uartDataWaiting then
+        uartReceive;
       Break;
     end;
 
@@ -463,7 +465,7 @@ begin
           gatherData();
         end
         else
-        {$endif}
+        {$endif FPC_FLASHSIZE > 2048}
           gatherData8();
 
         PDWord(@databuf[BufferSize - 5])^ := time;
@@ -533,8 +535,10 @@ begin
       end;
   end;
 
+  // Only used to abort waiting for trigger, do not respond;
+  if cmd <> cmdCancelTriggerWait then
   // Echo command back to show it is completed
-  uartTransmit(cmd);
+    uartTransmit(cmd);
 end;
 
 begin

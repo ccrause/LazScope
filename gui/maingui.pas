@@ -17,6 +17,7 @@ type
     ADCScalerSelector: TComboBox;
     ADCResolutionSelector: TComboBox;
     BaudEdit: TEdit;
+    CancelBtn: TButton;
     Chart1: TChart;
     ChartToolset1: TChartToolset;
     ChartToolset1DataPointCrosshairTool1: TDataPointCrosshairTool;
@@ -45,6 +46,7 @@ type
     procedure ADCchannelsListClick(Sender: TObject);
     procedure ADCchannelsListItemClick(Sender: TObject; Index: integer);
     procedure ADCResolutionSelectorChange(Sender: TObject);
+    procedure CancelBtnClick(Sender: TObject);
     procedure ChartToolset1DataPointCrosshairTool1AfterKeyUp(ATool: TChartTool;
       APoint: TPoint);
     procedure ChartToolset1DataPointCrosshairTool1AfterMouseMove(
@@ -112,11 +114,17 @@ begin
     AskForNewData := true;
     SerialThread.SetCommand(cmdSendData);  // Get thread processing
 
+    if TriggerOptionsRadioBox.ItemIndex > 0 then
+      CancelBtn.Enabled := true;
+
     epTimer.Clear(PreviousFrameTime);
     epTimer.Start(PreviousFrameTime);
   end
   else
+  begin
     AskForNewData := false;
+    CancelBtn.Enabled := false;
+  end;
 end;
 
 procedure TForm1.ADCchannelsListItemClick(Sender: TObject; Index: integer);
@@ -136,6 +144,11 @@ begin
 
   updateTriggerLimits;
   TriggerOptionsRadioBoxClick(nil);
+end;
+
+procedure TForm1.CancelBtnClick(Sender: TObject);
+begin
+  SerialThread.CancelTrigger;
 end;
 
 procedure TForm1.ChartToolset1DataPointCrosshairTool1AfterKeyUp(
@@ -601,7 +614,11 @@ begin
     exit;
 
   if AskForNewData and not singleShot then
-    SerialThread.SetCommand(cmdSendData)
+  begin
+    SerialThread.SetCommand(cmdSendData);
+    if TriggerOptionsRadioBox.ItemIndex > 0 then
+      CancelBtn.Enabled := true;
+  end
   else
     RunningCheck.Checked := false;
 

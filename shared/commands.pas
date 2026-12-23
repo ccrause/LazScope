@@ -42,7 +42,9 @@ const
   //cmdSetADCVoltage_2_56_cap   = $35;  // attinyx5: Decoupling cap on Aref pin (PB0)
 
   // Request size of data buffer
-  cmdGetBufferSize           = $62; // 'b' = buffer size;
+  cmdGetBufferSize        = $62; // 'b' = buffer size;
+  // Abort waiting for trigger event, continue
+  cmdCancelTriggerWait    = $63; // 'c' = cancel waiting for trigger event
   // Specific command that should be echoed from controller
   cmdEcho                 = $65; // 'e' = echo
   // Request data frame from Arduino

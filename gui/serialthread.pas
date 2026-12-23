@@ -24,6 +24,7 @@ type
     FWaitingToProceed: PRTLEvent;
     rcSection: TRTLCriticalSection;
     FDone: boolean;
+    FCancelTrigger: boolean;
 
     // Sends a message to Form1 notifying new data
     procedure FlagDataAvailable;
@@ -45,6 +46,9 @@ type
 
     // Submits a command to the command buffer
     procedure SetCommand(cmd: byte);
+
+    // Inject an abort trigger command while waiting for data
+    procedure CancelTrigger;
 
     // Call Terminate, then trigger FWaitingToProceed to run the Execute loop
     procedure WakeUpAndTerminate;
@@ -76,18 +80,30 @@ procedure TSerialInterface.SendCommandWaitForResponse(const cmd: byte);
 var
   reply, v1, v2, i: byte;
   recv: integer;
+  bufRemaining, bufReceived: LongInt;
 begin
   SerialReturnValue := 0;
   recv := FSerial.Write(cmd);
   // Detect if there was an error
-  if recv <= 0 then
+  if (recv <= 0) or Terminated then
     exit;
 
   if cmd = cmdSendData then
   begin
-    recv := FSerial.ReadTimeout(FData[0], bufsize, 3000);
-    if recv < bufsize then // retry for remaining data
-      recv := recv + FSerial.ReadTimeout(FData[recv], (bufsize - recv), 3000);
+    i := 20;
+    recv := 0;
+    bufReceived := 0;
+    repeat
+      bufRemaining := bufsize - bufReceived;
+      recv := FSerial.ReadTimeout(FData[bufReceived], bufRemaining, 500);
+      bufReceived := bufReceived + recv;
+      dec(i);
+      if FCancelTrigger then
+      begin
+        FCancelTrigger := false;
+        FSerial.Write(cmdCancelTriggerWait);
+      end;
+    until (i = 0) or (recv = bufRemaining) or Terminated;
 
     if (recv < bufsize) then
     begin
@@ -202,6 +218,8 @@ begin
   FCmdBuffer := TFPList.Create;
   FCmdBuffer.Capacity := 16;     // should not accumulate this many commands anyway
 
+  FCancelTrigger := false;
+
   // Arduino resets on serial connect, so wait a short while
   Sleep(500);
 end;
@@ -222,6 +240,11 @@ begin
 
   // Wake up thread to execute command
   RTLeventSetEvent(FWaitingToProceed);
+end;
+
+procedure TSerialInterface.CancelTrigger;
+begin
+  FCancelTrigger := true;
 end;
 
 procedure TSerialInterface.WakeUpAndTerminate;

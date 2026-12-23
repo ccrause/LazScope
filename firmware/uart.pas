@@ -9,6 +9,9 @@ procedure uartTransmit(const data: byte);
 // Blocking if data is not available
 function uartReceive: byte;
 
+// Returns true if data has been received
+function uartDataWaiting: boolean; inline;
+
 implementation
 
 uses
@@ -50,6 +53,12 @@ begin
   // Get and return received data from buffer
   result := UDR0;
 end;
+
+function uartDataWaiting: boolean;
+begin
+  Result := (UCSR0A and (1 shl RXC0)) = (1 shl RXC0);
+end;
+
 {$else}
 const
   RXBufferSize = 2;
@@ -246,6 +255,12 @@ asm
   // Epilogue
   out 0x3f, r0
 end;
+
+function uartDataWaiting: boolean;
+begin
+  Result := RXIndex > 0;
+end;
+
 {$endif}
 
 end.
