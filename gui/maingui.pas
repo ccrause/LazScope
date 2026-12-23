@@ -523,10 +523,8 @@ begin
 
   // Time frame in microseconds
   j := bufsize - 5;
-  t := (buf[j + 0]);
-  t := t + (buf[j + 1] shl 8);
-  t := t + (buf[j + 2] shl 16);
-  t := t + (buf[j + 3] shl 24);
+  t := PDWord(@buf[j])^;
+  t := LEtoN(t);
 
   TimeFrame := t / 1000;  // convert to milliseconds
   StatusBar1.Panels[1].Text := FloatToStrF(TimeFrame, ffFixed, 3, 2);
