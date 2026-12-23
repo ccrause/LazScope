@@ -149,6 +149,7 @@ end;
 procedure TForm1.CancelBtnClick(Sender: TObject);
 begin
   SerialThread.CancelTrigger;
+  CancelBtn.Enabled := false;
 end;
 
 procedure TForm1.ChartToolset1DataPointCrosshairTool1AfterKeyUp(
