@@ -432,8 +432,6 @@ var
   tenBitData, triggered: boolean;
   newLineSeries: TLineSeries;
 begin
-  checksum := 0;
-
   // Data settings byte
   case (buf[0] and $03) of
     1: Vref := 1100;
@@ -443,11 +441,9 @@ begin
   end;
   triggered := (buf[0] and triggerMask) <> 0;
   tenBitData := (buf[0] and tenBitFlagMask) <> 0;
-  checksum := checksum XOR buf[0];
 
   // Channels
   d := buf[1];
-  checksum := checksum XOR buf[1];
 
   currentChannelCount := PopCnt(d);
   if currentChannelCount > Chart1.SeriesCount then
@@ -509,8 +505,6 @@ begin
       begin
         t := h shl 2 + l shr 6;
         data[i] := t;
-        checksum := checksum XOR buf[j];
-        checksum := checksum XOR buf[j + 1];
       end
       else  // right adjusted
       begin
@@ -518,7 +512,6 @@ begin
         t := t shl 8;
         t := t + l;
         data[i] := t;
-        checksum := checksum XOR buf[j+1];
       end;
     end
   else
@@ -526,7 +519,6 @@ begin
     begin
       j := i + dataOffset;
       data[i] := buf[j];
-      checksum := checksum XOR buf[j];
     end;
 
   // Time frame in microseconds
@@ -535,10 +527,6 @@ begin
   t := t + (buf[j + 1] shl 8);
   t := t + (buf[j + 2] shl 16);
   t := t + (buf[j + 3] shl 24);
-  checksum := checksum XOR buf[j + 0];
-  checksum := checksum XOR buf[j + 1];
-  checksum := checksum XOR buf[j + 2];
-  checksum := checksum XOR buf[j + 3];
 
   TimeFrame := t / 1000;  // convert to milliseconds
   StatusBar1.Panels[1].Text := FloatToStrF(TimeFrame, ffFixed, 3, 2);
@@ -548,9 +536,6 @@ begin
     Chart1.Extent.XMax := round((TimeFrame*10) + 0.5) / 10
   else
     Chart1.Extent.XMax := round(TimeFrame + 0.5);
-
-  // Check checksum:
-  checksum := checksum XOR buf[j + 4];
 
   if currentChannelCount = 0 then exit;
 
@@ -580,6 +565,11 @@ begin
 
   for j := 0 to currentChannelCount-1 do
     TLineSeries(Chart1.Series[j]).EndUpdate;
+
+  // Calculate checksum:
+  checksum := 0;
+  for i := 0 to high(buf) do
+    checksum := checksum XOR buf[i];
 
   if checksum = 0 then
     Status('OK', false)
