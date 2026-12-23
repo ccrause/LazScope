@@ -517,10 +517,10 @@ begin
 
   // Time frame in microseconds
   j := bufsize - 5;
-  t := (buf[j + 0] shl 24);
-  t := t + (buf[j + 1] shl 16);
-  t := t + (buf[j + 2] shl 8);
-  t := t + buf[j + 3];
+  t := (buf[j + 0]);
+  t := t + (buf[j + 1] shl 8);
+  t := t + (buf[j + 2] shl 16);
+  t := t + (buf[j + 3] shl 24);
   checksum := checksum XOR buf[j + 0];
   checksum := checksum XOR buf[j + 1];
   checksum := checksum XOR buf[j + 2];
