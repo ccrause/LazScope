@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CONFIG>
   <ProjectOptions>
-    <Version Value="12"/>
+    <Version Value="13"/>
     <General>
-      <Flags>
-        <CompatibilityMode Value="True"/>
-      </Flags>
       <Title Value="LazScope"/>
       <ResourceType Value="res"/>
       <UseXPManifest Value="True"/>
@@ -14,9 +11,9 @@
     <i18n>
       <EnableI18N LFM="False"/>
     </i18n>
-    <BuildModes Count="6" Active="Debug">
-      <Item1 Name="Debug" Default="True"/>
-      <Item2 Name="3.3.1">
+    <BuildModes Active="Release-Linux64-qt5">
+      <Item Name="Debug" Default="True"/>
+      <Item Name="3.3.1">
         <CompilerOptions>
           <Version Value="11"/>
           <Target>
@@ -53,19 +50,20 @@
           </Linking>
           <Other>
             <ConfigFile>
-              <DontUseConfigFile Value="True"/>
-              <CustomConfigFile Value="True"/>
               <ConfigFilePath Value="/home/christo/fpc/3.3.1/fpc.cfg"/>
             </ConfigFile>
-            <CompilerPath Value="/home/christo/fpc/3.3.1/compiler/ppcx64"/>
+            <CompilerPath Value="/home/christo/fpc/installs/lib/fpc/3.3.1/fpc"/>
           </Other>
         </CompilerOptions>
-      </Item2>
-      <Item3 Name="Release-Linux64">
+      </Item>
+      <Item Name="Release-Linux64-qt5">
+        <MacroValues Count="1">
+          <Macro1 Name="LCLWidgetType" Value="qt5"/>
+        </MacroValues>
         <CompilerOptions>
           <Version Value="11"/>
           <Target>
-            <Filename Value="LazScope-$(TargetCPU)-$(TargetOS)"/>
+            <Filename Value="LazScope-$(TargetCPU)-$(TargetOS)-$(LCLWidgetType)"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -86,11 +84,6 @@
               <DebugInfoType Value="dsDwarf3"/>
             </Debugging>
             <LinkSmart Value="True"/>
-            <Options>
-              <Win32>
-                <GraphicApplication Value="True"/>
-              </Win32>
-            </Options>
           </Linking>
           <Other>
             <ConfigFile>
@@ -98,8 +91,8 @@
             </ConfigFile>
           </Other>
         </CompilerOptions>
-      </Item3>
-      <Item4 Name="Release-Linux32">
+      </Item>
+      <Item Name="Release-Win64">
         <CompilerOptions>
           <Version Value="11"/>
           <Target>
@@ -107,38 +100,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="../shared"/>
-            <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
-          </SearchPaths>
-          <CodeGeneration>
-            <TargetCPU Value="i386"/>
-            <TargetOS Value="linux"/>
-            <Optimizations>
-              <OptimizationLevel Value="3"/>
-            </Optimizations>
-          </CodeGeneration>
-          <Linking>
-            <Debugging>
-              <GenerateDebugInfo Value="False"/>
-              <DebugInfoType Value="dsDwarf3"/>
-            </Debugging>
-            <Options>
-              <Win32>
-                <GraphicApplication Value="True"/>
-              </Win32>
-            </Options>
-          </Linking>
-        </CompilerOptions>
-      </Item4>
-      <Item5 Name="Release-Win64">
-        <CompilerOptions>
-          <Version Value="11"/>
-          <Target>
-            <Filename Value="LazScope-$(TargetCPU)-$(TargetOS)"/>
-          </Target>
-          <SearchPaths>
-            <IncludeFiles Value="$(ProjOutDir)"/>
-            <OtherUnitFiles Value="../shared"/>
+            <OtherUnitFiles Value="../shared;metadarkstyle/src"/>
             <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <CodeGeneration>
@@ -161,12 +123,15 @@
             </Options>
           </Linking>
         </CompilerOptions>
-      </Item5>
-      <Item6 Name="Release-Win32">
+      </Item>
+      <Item Name="Release-Linux64-gtk3">
+        <MacroValues Count="1">
+          <Macro2 Name="LCLWidgetType" Value="gtk3"/>
+        </MacroValues>
         <CompilerOptions>
           <Version Value="11"/>
           <Target>
-            <Filename Value="LazScope-$(TargetCPU)-$(TargetOS)"/>
+            <Filename Value="LazScope-$(TargetCPU)-$(TargetOS)-$(LCLWidgetType)"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -175,8 +140,8 @@
           </SearchPaths>
           <CodeGeneration>
             <SmartLinkUnit Value="True"/>
-            <TargetCPU Value="i386"/>
-            <TargetOS Value="win32"/>
+            <TargetCPU Value="x86_64"/>
+            <TargetOS Value="linux"/>
             <Optimizations>
               <OptimizationLevel Value="3"/>
             </Optimizations>
@@ -187,416 +152,411 @@
               <DebugInfoType Value="dsDwarf3"/>
             </Debugging>
             <LinkSmart Value="True"/>
-            <Options>
-              <Win32>
-                <GraphicApplication Value="True"/>
-              </Win32>
-            </Options>
           </Linking>
+          <Other>
+            <ConfigFile>
+              <ConfigFilePath Value=""/>
+            </ConfigFile>
+          </Other>
         </CompilerOptions>
-      </Item6>
+      </Item>
+      <SharedMatrixOptions Count="2">
+        <Item1 ID="502515370905" Modes="Release-Linux64-qt5" Type="IDEMacro" MacroName="LCLWidgetType" Value="qt5"/>
+        <Item2 ID="666748288693" Modes="Release-Linux64-gtk3" Type="IDEMacro" MacroName="LCLWidgetType" Value="gtk3"/>
+      </SharedMatrixOptions>
     </BuildModes>
     <PublishOptions>
       <Version Value="2"/>
     </PublishOptions>
     <RunParams>
       <FormatVersion Value="2"/>
-      <Modes Count="1">
-        <Mode0 Name="default"/>
+      <Modes>
+        <Mode Name="default"/>
       </Modes>
     </RunParams>
-    <RequiredPackages Count="2">
-      <Item1>
+    <RequiredPackages>
+      <Item>
         <PackageName Value="TAChartLazarusPkg"/>
         <MinVersion Major="1" Valid="True"/>
-      </Item1>
-      <Item2>
+      </Item>
+      <Item>
         <PackageName Value="LCL"/>
-      </Item2>
+      </Item>
     </RequiredPackages>
-    <Units Count="33">
-      <Unit0>
+    <Units>
+      <Unit>
         <Filename Value="LazScope.lpr"/>
         <IsPartOfProject Value="True"/>
-        <IsVisibleTab Value="True"/>
-        <EditorIndex Value="1"/>
-        <CursorPos X="80" Y="21"/>
-        <UsageCount Value="201"/>
         <Loaded Value="True"/>
-      </Unit0>
-      <Unit1>
+        <UsageCount Value="201"/>
+        <IsVisibleTab Value="True"/>
+        <EditorIndex Value="2"/>
+        <TopLine Value="5"/>
+        <CursorPos X="22" Y="10"/>
+      </Unit>
+      <Unit>
         <Filename Value="../unit1.pas"/>
         <ComponentName Value="Form1"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="Unit1"/>
+        <UsageCount Value="183"/>
         <EditorIndex Value="-1"/>
         <CursorPos X="34" Y="19"/>
-        <UsageCount Value="186"/>
-      </Unit1>
-      <Unit2>
+      </Unit>
+      <Unit>
         <Filename Value="maingui.pas"/>
         <ComponentName Value="Form1"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="mainGUI"/>
-        <TopLine Value="746"/>
-        <CursorPos X="51" Y="655"/>
-        <UsageCount Value="101"/>
-        <Bookmarks Count="2">
-          <Item0 X="46" Y="144" ID="2"/>
-          <Item1 X="14" Y="702" ID="1"/>
-        </Bookmarks>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
-      </Unit2>
-      <Unit3>
+        <UsageCount Value="101"/>
+        <TopLine Value="38"/>
+        <CursorPos X="15" Y="47"/>
+        <Bookmarks Count="2">
+          <Item0 X="46" Y="158" ID="2"/>
+          <Item1 X="14" Y="707" ID="1"/>
+        </Bookmarks>
+      </Unit>
+      <Unit>
         <Filename Value="../Synaser/source/lib/synaser.pas"/>
+        <UsageCount Value="130"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="203"/>
         <CursorPos Y="221"/>
-        <UsageCount Value="133"/>
         <Bookmarks Count="2">
           <Item0 X="5" Y="1701" ID="1"/>
           <Item1 X="35" Y="1662" ID="2"/>
         </Bookmarks>
-      </Unit3>
-      <Unit4>
+      </Unit>
+      <Unit>
         <Filename Value="commands.pas"/>
         <UnitName Value="Commands"/>
+        <UsageCount Value="103"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="31"/>
         <CursorPos X="3" Y="40"/>
-        <UsageCount Value="106"/>
-      </Unit4>
-      <Unit5>
+      </Unit>
+      <Unit>
         <Filename Value="serialthread.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="SerialThread"/>
-        <EditorIndex Value="3"/>
-        <TopLine Value="158"/>
-        <CursorPos X="7" Y="184"/>
-        <UsageCount Value="201"/>
         <Loaded Value="True"/>
-      </Unit5>
-      <Unit6>
+        <UsageCount Value="201"/>
+        <EditorIndex Value="1"/>
+        <TopLine Value="105"/>
+        <CursorPos X="11" Y="112"/>
+      </Unit>
+      <Unit>
         <Filename Value="epiktimer.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="EpikTimer"/>
-        <EditorIndex Value="-1"/>
-        <TopLine Value="555"/>
-        <CursorPos X="3" Y="561"/>
         <UsageCount Value="201"/>
-      </Unit6>
-      <Unit7>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="551"/>
+        <CursorPos X="30" Y="561"/>
+      </Unit>
+      <Unit>
         <Filename Value="synaser7.005.002.patch"/>
+        <UsageCount Value="108"/>
         <CursorPos X="12" Y="11"/>
-        <UsageCount Value="111"/>
-        <DefaultSyntaxHighlighter Value="None"/>
-      </Unit7>
-      <Unit8>
+      </Unit>
+      <Unit>
         <Filename Value="../shared/commands.pas"/>
         <IsPartOfProject Value="True"/>
-        <EditorIndex Value="4"/>
-        <TopLine Value="45"/>
-        <CursorPos X="10" Y="59"/>
-        <UsageCount Value="210"/>
         <Loaded Value="True"/>
-      </Unit8>
-      <Unit9>
+        <UsageCount Value="210"/>
+        <EditorIndex Value="3"/>
+        <TopLine Value="35"/>
+        <CursorPos X="75" Y="47"/>
+      </Unit>
+      <Unit>
         <Filename Value="serialobject.pas"/>
         <IsPartOfProject Value="True"/>
+        <UsageCount Value="201"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="280"/>
         <CursorPos X="33" Y="294"/>
-        <UsageCount Value="201"/>
-      </Unit9>
-      <Unit10>
+      </Unit>
+      <Unit>
         <Filename Value="../../../fpc/3.0.4/rtl/objpas/classes/classesh.inc"/>
+        <UsageCount Value="40"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="1674"/>
         <CursorPos X="21" Y="1682"/>
-        <UsageCount Value="43"/>
-      </Unit10>
-      <Unit11>
+      </Unit>
+      <Unit>
         <Filename Value="../../../fpc/3.0.4/rtl/inc/threadh.inc"/>
+        <UsageCount Value="45"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="164"/>
         <CursorPos X="11" Y="178"/>
-        <UsageCount Value="48"/>
-      </Unit11>
-      <Unit12>
+      </Unit>
+      <Unit>
         <Filename Value="../../../fpc/3.0.4/rtl/inc/thread.inc"/>
+        <UsageCount Value="45"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="310"/>
         <CursorPos X="3" Y="313"/>
-        <UsageCount Value="48"/>
-      </Unit12>
-      <Unit13>
+      </Unit>
+      <Unit>
         <Filename Value="../../../fpc/3.2.0/packages/rtl-extra/src/unix/serial.pp"/>
         <UnitName Value="Serial"/>
+        <UsageCount Value="69"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="46"/>
         <CursorPos X="50" Y="45"/>
-        <UsageCount Value="72"/>
-      </Unit13>
-      <Unit14>
+      </Unit>
+      <Unit>
         <Filename Value="../../../fpc/3.2.0/rtl/unix/tthread.inc"/>
+        <UsageCount Value="11"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="253"/>
         <CursorPos X="3" Y="255"/>
-        <UsageCount Value="14"/>
-      </Unit14>
-      <Unit15>
+      </Unit>
+      <Unit>
         <Filename Value="../../../fpc/3.2.0/rtl/unix/bunxovlh.inc"/>
+        <UsageCount Value="52"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="38"/>
         <CursorPos X="11" Y="52"/>
-        <UsageCount Value="55"/>
-      </Unit15>
-      <Unit16>
+      </Unit>
+      <Unit>
         <Filename Value="../../../fpc/3.2.0/rtl/unix/bunxovl.inc"/>
+        <UsageCount Value="52"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="219"/>
         <CursorPos X="10" Y="223"/>
-        <UsageCount Value="55"/>
-      </Unit16>
-      <Unit17>
+      </Unit>
+      <Unit>
         <Filename Value="../../../fpc/3.2.0/rtl/linux/bunxsysc.inc"/>
+        <UsageCount Value="52"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="442"/>
         <CursorPos X="10" Y="458"/>
-        <UsageCount Value="55"/>
-      </Unit17>
-      <Unit18>
+      </Unit>
+      <Unit>
         <Filename Value="../../../lazarus/2.0.12/lcl/forms.pp"/>
         <UnitName Value="Forms"/>
+        <UsageCount Value="16"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="63"/>
         <CursorPos X="3" Y="70"/>
-        <UsageCount Value="19"/>
-      </Unit18>
-      <Unit19>
-        <Filename Value="../../../.fpc.cfg"/>
-        <EditorIndex Value="-1"/>
-        <TopLine Value="110"/>
-        <CursorPos X="2" Y="121"/>
-        <UsageCount Value="1"/>
-        <DefaultSyntaxHighlighter Value="None"/>
-      </Unit19>
-      <Unit20>
+      </Unit>
+      <Unit>
         <Filename Value="../firmware/sampler.lpr"/>
+        <UsageCount Value="98"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="342"/>
         <CursorPos X="24" Y="347"/>
-        <UsageCount Value="101"/>
-      </Unit20>
-      <Unit21>
+      </Unit>
+      <Unit>
         <Filename Value="../../../fpc/3.2.2/rtl/inc/thread.inc"/>
+        <UsageCount Value="75"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="338"/>
         <CursorPos X="3" Y="342"/>
-        <UsageCount Value="78"/>
-      </Unit21>
-      <Unit22>
+      </Unit>
+      <Unit>
         <Filename Value="../firmware/samplesizecalc.inc"/>
+        <UsageCount Value="20"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="37"/>
         <CursorPos X="70" Y="46"/>
-        <UsageCount Value="23"/>
-      </Unit22>
-      <Unit23>
+      </Unit>
+      <Unit>
         <Filename Value="../../../fpc/3.2.2/rtl/inc/systemh.inc"/>
+        <UsageCount Value="5"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="1118"/>
         <CursorPos X="10" Y="1127"/>
-        <UsageCount Value="8"/>
-      </Unit23>
-      <Unit24>
+      </Unit>
+      <Unit>
         <Filename Value="../../../fpc/3.2.2/rtl/unix/baseunix.pp"/>
         <UnitName Value="BaseUnix"/>
+        <UsageCount Value="43"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="31"/>
         <CursorPos X="12" Y="45"/>
-        <UsageCount Value="46"/>
-      </Unit24>
-      <Unit25>
+      </Unit>
+      <Unit>
         <Filename Value="../../../fpc/3.2.2/rtl/linux/termios.inc"/>
+        <UsageCount Value="19"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="1184"/>
         <CursorPos X="10" Y="1192"/>
-        <UsageCount Value="22"/>
-      </Unit25>
-      <Unit26>
+      </Unit>
+      <Unit>
         <Filename Value="../../../fpc/3.2.2/rtl/unix/termiosh.inc"/>
+        <UsageCount Value="19"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="10"/>
         <CursorPos X="11" Y="19"/>
-        <UsageCount Value="22"/>
-      </Unit26>
-      <Unit27>
+      </Unit>
+      <Unit>
         <Filename Value="../../../fpc/3.2.2/rtl/linux/termio.pp"/>
+        <UsageCount Value="18"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="19"/>
         <CursorPos Y="35"/>
-        <UsageCount Value="21"/>
-      </Unit27>
-      <Unit28>
+      </Unit>
+      <Unit>
         <Filename Value="../../../fpc/3.2.2/rtl/linux/termiosproc.inc"/>
+        <UsageCount Value="18"/>
         <EditorIndex Value="-1"/>
         <CursorPos X="19" Y="10"/>
-        <UsageCount Value="21"/>
-      </Unit28>
-      <Unit29>
+      </Unit>
+      <Unit>
         <Filename Value="../../../fpc/3.2.2/rtl/objpas/classes/classesh.inc"/>
+        <UsageCount Value="7"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="1751"/>
         <CursorPos X="14" Y="1761"/>
-        <UsageCount Value="10"/>
-      </Unit29>
-      <Unit30>
+      </Unit>
+      <Unit>
         <Filename Value="../../../fpc/3.2.2/rtl/unix/tthread.inc"/>
+        <UsageCount Value="7"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="253"/>
         <CursorPos X="3" Y="255"/>
-        <UsageCount Value="10"/>
-      </Unit30>
-      <Unit31>
+      </Unit>
+      <Unit>
         <Filename Value="../../../gui/LazScope.lpr"/>
-        <EditorIndex Value="2"/>
+        <UsageCount Value="7"/>
+        <EditorIndex Value="-1"/>
         <CursorPos X="21" Y="14"/>
-        <UsageCount Value="10"/>
-        <Loaded Value="True"/>
-      </Unit31>
-      <Unit32>
+      </Unit>
+      <Unit>
         <Filename Value="metadarkstyle/src/umetadarkstyle.pas"/>
         <UnitName Value="uMetaDarkStyle"/>
+        <UsageCount Value="7"/>
         <EditorIndex Value="-1"/>
         <CursorPos X="7" Y="12"/>
-        <UsageCount Value="10"/>
-      </Unit32>
+      </Unit>
     </Units>
-    <JumpHistory Count="30" HistoryIndex="29">
-      <Position1>
-        <Filename Value="serialthread.pas"/>
-        <Caret Line="175" Column="45" TopLine="160"/>
-      </Position1>
-      <Position2>
-        <Filename Value="serialthread.pas"/>
-        <Caret Line="184" TopLine="173"/>
-      </Position2>
-      <Position3>
-        <Filename Value="serialthread.pas"/>
-        <Caret Line="50" Column="15" TopLine="47"/>
-      </Position3>
-      <Position4>
-        <Filename Value="serialthread.pas"/>
-        <Caret Line="227" Column="3" TopLine="213"/>
-      </Position4>
-      <Position5>
-        <Filename Value="serialthread.pas"/>
-        <Caret Line="225" Column="48" TopLine="213"/>
-      </Position5>
-      <Position6>
-        <Filename Value="serialthread.pas"/>
-        <Caret Line="190" Column="66" TopLine="175"/>
-      </Position6>
-      <Position7>
-        <Filename Value="serialthread.pas"/>
-        <Caret Line="227" TopLine="213"/>
-      </Position7>
-      <Position8>
+    <JumpHistory HistoryIndex="29">
+      <Position>
         <Filename Value="maingui.pas"/>
-        <Caret Line="654" Column="33" TopLine="643"/>
-      </Position8>
-      <Position9>
+        <Caret Line="555" TopLine="550"/>
+      </Position>
+      <Position>
         <Filename Value="maingui.pas"/>
-        <Caret Line="79" Column="31" TopLine="71"/>
-      </Position9>
-      <Position10>
+        <Caret Line="554" TopLine="550"/>
+      </Position>
+      <Position>
         <Filename Value="maingui.pas"/>
-        <Caret Line="295" Column="26" TopLine="281"/>
-      </Position10>
-      <Position11>
+        <Caret Line="555" TopLine="550"/>
+      </Position>
+      <Position>
         <Filename Value="maingui.pas"/>
-        <Caret Line="303" Column="22" TopLine="288"/>
-      </Position11>
-      <Position12>
+        <Caret Line="554" TopLine="550"/>
+      </Position>
+      <Position>
         <Filename Value="maingui.pas"/>
-        <Caret Line="327" Column="5" TopLine="317"/>
-      </Position12>
-      <Position13>
+        <Caret Line="555" TopLine="550"/>
+      </Position>
+      <Position>
         <Filename Value="maingui.pas"/>
-        <Caret Line="328" Column="27" TopLine="317"/>
-      </Position13>
-      <Position14>
+        <Caret Line="554" TopLine="550"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="555" TopLine="550"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="554" TopLine="550"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="555" TopLine="550"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="554" TopLine="550"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="555" TopLine="550"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="554" Column="26" TopLine="550"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="583" Column="26" TopLine="576"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="584" Column="25" TopLine="576"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="586" Column="14" TopLine="576"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="591" Column="21" TopLine="576"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="428" Column="11" TopLine="418"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="436" TopLine="418"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="447" TopLine="430"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="522" TopLine="510"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="535" TopLine="521"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="526" Column="3" TopLine="517"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="45" Column="15" TopLine="27"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="538" Column="52" TopLine="525"/>
+      </Position>
+      <Position>
         <Filename Value="serialthread.pas"/>
-        <Caret Line="184" TopLine="176"/>
-      </Position14>
-      <Position15>
+        <Caret Line="123" Column="31" TopLine="113"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="79" Column="31" TopLine="69"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="47" Column="19" TopLine="39"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="132" Column="3" TopLine="129"/>
+      </Position>
+      <Position>
+        <Filename Value="maingui.pas"/>
+        <Caret Line="47" Column="15" TopLine="38"/>
+      </Position>
+      <Position>
         <Filename Value="serialthread.pas"/>
-        <Caret Line="201" Column="13" TopLine="192"/>
-      </Position15>
-      <Position16>
-        <Filename Value="serialthread.pas"/>
-        <Caret Line="37" Column="17" TopLine="29"/>
-      </Position16>
-      <Position17>
-        <Filename Value="serialthread.pas"/>
-        <Caret Line="186" Column="19" TopLine="166"/>
-      </Position17>
-      <Position18>
-        <Filename Value="serialthread.pas"/>
-        <Caret Line="18" Column="15" TopLine="2"/>
-      </Position18>
-      <Position19>
-        <Filename Value="serialthread.pas"/>
-        <Caret Line="158" Column="22" TopLine="132"/>
-      </Position19>
-      <Position20>
-        <Filename Value="serialthread.pas"/>
-        <Caret Line="162" Column="37" TopLine="136"/>
-      </Position20>
-      <Position21>
-        <Filename Value="serialthread.pas"/>
-        <Caret Line="163" Column="19" TopLine="137"/>
-      </Position21>
-      <Position22>
-        <Filename Value="serialthread.pas"/>
-        <Caret Line="175" Column="20" TopLine="149"/>
-      </Position22>
-      <Position23>
-        <Filename Value="LazScope.lpr"/>
-        <Caret Line="13" Column="24"/>
-      </Position23>
-      <Position24>
-        <Filename Value="LazScope.lpr"/>
-        <Caret Line="14" Column="20"/>
-      </Position24>
-      <Position25>
-        <Filename Value="LazScope.lpr"/>
-        <Caret Line="23" Column="77"/>
-      </Position25>
-      <Position26>
-        <Filename Value="LazScope.lpr"/>
-        <Caret Line="16" Column="11"/>
-      </Position26>
-      <Position27>
-        <Filename Value="LazScope.lpr"/>
-        <Caret Line="13" Column="4"/>
-      </Position27>
-      <Position28>
-        <Filename Value="LazScope.lpr"/>
-        <Caret Line="14" Column="46"/>
-      </Position28>
-      <Position29>
-        <Filename Value="LazScope.lpr"/>
-        <Caret Line="12" Column="22"/>
-      </Position29>
-      <Position30>
-        <Filename Value="LazScope.lpr"/>
-        <Caret Line="14" Column="24"/>
-      </Position30>
+        <Caret Line="112" Column="14" TopLine="105"/>
+      </Position>
     </JumpHistory>
   </ProjectOptions>
   <CompilerOptions>
@@ -636,24 +596,43 @@
     </Linking>
   </CompilerOptions>
   <Debugging>
-    <Watches Count="1">
-      <Item1 RepeatCount="20">
-        <Expression Value="buf"/>
-      </Item1>
+    <Watches>
+      <Item RepeatCount="20">
+        <Expression Value="buf[j]"/>
+        <DisplayFormat NumInherit="False" Num="vdfBaseHex"/>
+      </Item>
+      <Item>
+        <Expression Value="buf[j+1]"/>
+        <DisplayFormat NumInherit="False" Num="vdfBaseHex"/>
+      </Item>
+      <Item>
+        <Expression Value="buf[j+2]"/>
+        <DisplayFormat NumInherit="False" Num="vdfBaseHex"/>
+      </Item>
+      <Item>
+        <Expression Value="buf[j+3]"/>
+        <DisplayFormat NumInherit="False" Num="vdfBaseHex"/>
+      </Item>
+      <Item>
+        <Expression Value="buf[j+4]"/>
+      </Item>
+      <Item>
+        <Expression Value="checksum"/>
+      </Item>
     </Watches>
-    <Exceptions Count="4">
-      <Item1>
+    <Exceptions>
+      <Item>
         <Name Value="EAbort"/>
-      </Item1>
-      <Item2>
+      </Item>
+      <Item>
         <Name Value="ECodetoolError"/>
-      </Item2>
-      <Item3>
+      </Item>
+      <Item>
         <Name Value="EFOpenError"/>
-      </Item3>
-      <Item4>
+      </Item>
+      <Item>
         <Name Value="RunError(201)"/>
-      </Item4>
+      </Item>
     </Exceptions>
   </Debugging>
 </CONFIG>

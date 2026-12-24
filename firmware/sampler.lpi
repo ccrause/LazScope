@@ -1,26 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CONFIG>
   <ProjectOptions>
-    <Version Value="12"/>
+    <Version Value="13"/>
     <General>
       <Flags>
         <MainUnitHasCreateFormStatements Value="False"/>
         <MainUnitHasTitleStatement Value="False"/>
         <MainUnitHasScaledStatement Value="False"/>
-        <CompatibilityMode Value="True"/>
       </Flags>
       <SessionStorage Value="InProjectDir"/>
       <Title Value="sampler"/>
       <UseAppBundle Value="False"/>
       <ResourceType Value="res"/>
     </General>
-    <BuildModes Count="9">
-      <Item1 Name="mega328p" Default="True"/>
-      <Item2 Name="tiny24">
+    <VersionInfo>
+      <MinorVersionNr Value="3"/>
+      <BuildNr Value="3"/>
+    </VersionInfo>
+    <BuildModes>
+      <Item Name="mega328p" Default="True"/>
+      <Item Name="tiny24">
         <CompilerOptions>
           <Version Value="11"/>
           <Target>
-            <Filename Value="sampler" ApplyConventions="False"/>
+            <Filename Value="sampler-attiny24-8MHz"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -58,25 +61,25 @@
 -XPavr-
 -Sm
 -Si
+-Xm
 -dF_CPU:=8000000
 -dBAUD:=115200"/>
             <CompilerPath Value="/home/christo/fpc/installs/lib/fpc/3.3.1/ppcrossavr"/>
             <ExecuteBefore>
-              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/run-simavr.sh $(targetfile)"/>
               <CompileReasons Compile="False" Build="False" Run="False"/>
             </ExecuteBefore>
             <ExecuteAfter>
-              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/listasm.sh $(targetfile).elf"/>
+              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/listasm.sh $(OutputFile)"/>
               <CompileReasons Run="False"/>
             </ExecuteAfter>
           </Other>
         </CompilerOptions>
-      </Item2>
-      <Item3 Name="tiny25">
+      </Item>
+      <Item Name="tiny25">
         <CompilerOptions>
           <Version Value="11"/>
           <Target>
-            <Filename Value="sampler" ApplyConventions="False"/>
+            <Filename Value="sampler-attiny25-8MHz"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -105,6 +108,7 @@
           <Other>
             <Verbosity>
               <ShowAll Value="True"/>
+              <ShowCond Value="True"/>
             </Verbosity>
             <ConfigFile>
               <ConfigFilePath Value=""/>
@@ -113,25 +117,25 @@
 -XPavr-
 -Sm
 -Si
+-Xm
 -dF_CPU:=8000000
 -dBAUD:=115200"/>
             <CompilerPath Value="/home/christo/fpc/installs/lib/fpc/3.3.1/ppcrossavr"/>
             <ExecuteBefore>
-              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/run-simavr.sh $(targetfile)"/>
               <CompileReasons Compile="False" Build="False" Run="False"/>
             </ExecuteBefore>
             <ExecuteAfter>
-              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/listasm.sh $(targetfile).elf"/>
+              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/listasm.sh $(OutputFile)"/>
               <CompileReasons Run="False"/>
             </ExecuteAfter>
           </Other>
         </CompilerOptions>
-      </Item3>
-      <Item4 Name="tiny44">
+      </Item>
+      <Item Name="tiny44">
         <CompilerOptions>
           <Version Value="11"/>
           <Target>
-            <Filename Value="sampler" ApplyConventions="False"/>
+            <Filename Value="sampler-attiny44-8MHz"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -172,21 +176,20 @@
 -dBAUD:=115200"/>
             <CompilerPath Value="/home/christo/fpc/installs/lib/fpc/3.3.1/ppcrossavr"/>
             <ExecuteBefore>
-              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/run-simavr.sh $(targetfile)"/>
               <CompileReasons Compile="False" Build="False" Run="False"/>
             </ExecuteBefore>
             <ExecuteAfter>
-              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/listasm.sh $(targetfile).elf"/>
+              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/listasm.sh $(OutputFile)"/>
               <CompileReasons Run="False"/>
             </ExecuteAfter>
           </Other>
         </CompilerOptions>
-      </Item4>
-      <Item5 Name="tiny45">
+      </Item>
+      <Item Name="tiny45">
         <CompilerOptions>
           <Version Value="11"/>
           <Target>
-            <Filename Value="sampler" ApplyConventions="False"/>
+            <Filename Value="sampler-attiny45-8MHz"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -227,21 +230,20 @@
 -dBAUD:=115200"/>
             <CompilerPath Value="/home/christo/fpc/installs/lib/fpc/3.3.1/ppcrossavr"/>
             <ExecuteBefore>
-              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/run-simavr.sh $(targetfile)"/>
               <CompileReasons Compile="False" Build="False" Run="False"/>
             </ExecuteBefore>
             <ExecuteAfter>
-              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/listasm.sh $(targetfile).elf"/>
+              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/listasm.sh $(OutputFile)"/>
               <CompileReasons Run="False"/>
             </ExecuteAfter>
           </Other>
         </CompilerOptions>
-      </Item5>
-      <Item6 Name="tiny84">
+      </Item>
+      <Item Name="tiny84">
         <CompilerOptions>
           <Version Value="11"/>
           <Target>
-            <Filename Value="sampler" ApplyConventions="False"/>
+            <Filename Value="sampler-attiny84-8MHz"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -278,25 +280,25 @@
 -XPavr-
 -Sm
 -Si
+-Xm
 -dF_CPU:=8000000
 -dBAUD:=115200"/>
             <CompilerPath Value="/home/christo/fpc/installs/lib/fpc/3.3.1/ppcrossavr"/>
             <ExecuteBefore>
-              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/run-simavr.sh $(targetfile)"/>
               <CompileReasons Compile="False" Build="False" Run="False"/>
             </ExecuteBefore>
             <ExecuteAfter>
-              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/listasm.sh $(targetfile).elf"/>
+              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/listasm.sh $(OutputFile)"/>
               <CompileReasons Run="False"/>
             </ExecuteAfter>
           </Other>
         </CompilerOptions>
-      </Item6>
-      <Item7 Name="tiny85">
+      </Item>
+      <Item Name="tiny85">
         <CompilerOptions>
           <Version Value="11"/>
           <Target>
-            <Filename Value="sampler" ApplyConventions="False"/>
+            <Filename Value="sampler-attiny85-8MHz"/>
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
@@ -324,7 +326,7 @@
           </Linking>
           <Other>
             <Verbosity>
-              <ShowAll Value="True"/>
+              <ShowCond Value="True"/>
             </Verbosity>
             <ConfigFile>
               <ConfigFilePath Value=""/>
@@ -333,21 +335,22 @@
 -XPavr-
 -Sm
 -Si
+-Xm
 -dF_CPU:=8000000
 -dBAUD:=115200"/>
             <CompilerPath Value="/home/christo/fpc/installs/lib/fpc/3.3.1/ppcrossavr"/>
             <ExecuteBefore>
-              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/run-simavr.sh $(targetfile)"/>
-              <CompileReasons Compile="False" Build="False" Run="False"/>
+              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/run-dw_gdb.sh"/>
+              <CompileReasons Compile="False" Build="False"/>
             </ExecuteBefore>
             <ExecuteAfter>
-              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/listasm.sh $(targetfile).elf"/>
+              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/listasm.sh $(OutputFile)"/>
               <CompileReasons Run="False"/>
             </ExecuteAfter>
           </Other>
         </CompilerOptions>
-      </Item7>
-      <Item8 Name="tiny45 - 3.2.2">
+      </Item>
+      <Item Name="tiny45 - 3.2.2">
         <CompilerOptions>
           <Version Value="11"/>
           <Target>
@@ -392,17 +395,16 @@
 -dBAUD:=115200"/>
             <CompilerPath Value="/home/christo/fpc/installs/lib/fpc/3.2.2/ppcrossavr"/>
             <ExecuteBefore>
-              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/run-simavr.sh $(targetfile)"/>
               <CompileReasons Compile="False" Build="False" Run="False"/>
             </ExecuteBefore>
             <ExecuteAfter>
-              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/listasm.sh $(targetfile).elf"/>
+              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/listasm.sh $(OutputFile)"/>
               <CompileReasons Run="False"/>
             </ExecuteAfter>
           </Other>
         </CompilerOptions>
-      </Item8>
-      <Item9 Name="tiny24-3.2.2">
+      </Item>
+      <Item Name="tiny24-3.2.2">
         <CompilerOptions>
           <Version Value="11"/>
           <Target>
@@ -448,49 +450,55 @@
 -dBAUD:=115200"/>
             <CompilerPath Value="/home/christo/fpc/installs/lib/fpc/3.2.2/ppcrossavr"/>
             <ExecuteBefore>
-              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/run-simavr.sh $(targetfile)"/>
               <CompileReasons Compile="False" Build="False" Run="False"/>
             </ExecuteBefore>
             <ExecuteAfter>
-              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/listasm.sh $(targetfile).elf"/>
+              <Command Value="/home/christo/fpc/fpc-avr/src/scripts/listasm.sh $(OutputFile)"/>
               <CompileReasons Run="False"/>
             </ExecuteAfter>
           </Other>
         </CompilerOptions>
-      </Item9>
+      </Item>
     </BuildModes>
     <PublishOptions>
       <Version Value="2"/>
     </PublishOptions>
     <RunParams>
       <FormatVersion Value="2"/>
-      <Modes Count="1">
-        <Mode0 Name="default"/>
+      <Modes>
+        <Mode Name="default"/>
       </Modes>
     </RunParams>
-    <Units Count="4">
-      <Unit0>
+    <Units>
+      <Unit>
         <Filename Value="sampler.lpr"/>
         <IsPartOfProject Value="True"/>
-      </Unit0>
-      <Unit1>
+      </Unit>
+      <Unit>
         <Filename Value="../shared/commands.pas"/>
         <IsPartOfProject Value="True"/>
-      </Unit1>
-      <Unit2>
+      </Unit>
+      <Unit>
         <Filename Value="uart.pas"/>
         <IsPartOfProject Value="True"/>
-      </Unit2>
-      <Unit3>
+      </Unit>
+      <Unit>
         <Filename Value="samplesizecalc.inc"/>
         <IsPartOfProject Value="True"/>
-      </Unit3>
+      </Unit>
     </Units>
+    <Debugger>
+      <ClassConfig Version="1">
+        <Config ConfigName="RSP" ConfigClass="TFpRspRemoteDebugger" Active="True" UID="{9549D96E-6DC3-492E-8C64-C563B294EB46}">
+          <Properties InternalExceptionBreakPoints="" UploadBinary="True"/>
+        </Config>
+      </ClassConfig>
+    </Debugger>
   </ProjectOptions>
   <CompilerOptions>
     <Version Value="11"/>
     <Target>
-      <Filename Value="sampler" ApplyConventions="False"/>
+      <Filename Value="sampler-atmega328p-16MHz"/>
     </Target>
     <SearchPaths>
       <IncludeFiles Value="$(ProjOutDir)"/>
@@ -503,6 +511,7 @@
       </SyntaxOptions>
     </Parsing>
     <CodeGeneration>
+      <TargetProcessor Value="AVR25"/>
       <TargetCPU Value="avr"/>
       <TargetOS Value="embedded"/>
       <Optimizations>
@@ -517,6 +526,7 @@
       </Debugging>
     </Linking>
     <Other>
+      <WriteFPCLogo Value="False"/>
       <ConfigFile>
         <ConfigFilePath Value=""/>
       </ConfigFile>
@@ -524,31 +534,32 @@
 -XPavr-
 -Sm
 -Si
+-al
+-Xm
 -dF_CPU:=16000000
--dBAUD:=115200
--al"/>
+-dBAUD:=115200"/>
       <CompilerPath Value="/home/christo/fpc/installs/lib/fpc/3.3.1/ppcrossavr"/>
       <ExecuteBefore>
-        <Command Value="/home/christo/fpc/fpc-avr/src/scripts/run-simavr.sh $(targetfile)"/>
-        <CompileReasons Compile="False" Build="False" Run="False"/>
+        <Command Value="/home/christo/fpc/fpc-avr/src/scripts/run-dw_gdb.sh"/>
+        <CompileReasons Compile="False" Build="False"/>
       </ExecuteBefore>
       <ExecuteAfter>
-        <Command Value="/home/christo/fpc/fpc-avr/src/scripts/listasm.sh $(targetfile).elf"/>
+        <Command Value="/home/christo/fpc/fpc-avr/src/scripts/listasm.sh $(OutputFile)"/>
         <CompileReasons Run="False"/>
       </ExecuteAfter>
     </Other>
   </CompilerOptions>
   <Debugging>
-    <Exceptions Count="3">
-      <Item1>
+    <Exceptions>
+      <Item>
         <Name Value="EAbort"/>
-      </Item1>
-      <Item2>
+      </Item>
+      <Item>
         <Name Value="ECodetoolError"/>
-      </Item2>
-      <Item3>
+      </Item>
+      <Item>
         <Name Value="EFOpenError"/>
-      </Item3>
+      </Item>
     </Exceptions>
   </Debugging>
 </CONFIG>
