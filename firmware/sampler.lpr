@@ -1,5 +1,8 @@
 program sampler;
 
+{$inline on}
+{$packset 1}
+
 uses
   intrinsics, commands, uart;
 
@@ -27,12 +30,14 @@ type
     l, h: byte;
   end;
 
+  TDataStates = set of (ds10Bit, dsTriggerSet, dsTriggerPositiveEdge);
+
 var
   time: uint32; // Duration of a data frame in 16 microsecond ticks
   ADMUXhiMask: uint8;  // hi nibble of the ADMUX register
 
   triggerCheck: TTriggerFunc;  // pointer to trigger function
-  trigger: byte = cmdTriggerOff;
+  state: TDataStates absolute GPIOR0;
   triggerlevel: uint16 = 512;  // Trigger threshold
 
   ADMUXVector: array[0..MaxADCChannels-1] of byte;
@@ -122,6 +127,7 @@ end;
 
 // Read ADC and pack data buffer
 {$if FPC_FLASHSIZE > 2048}
+// Stack size AVR5 = 16, t85 = 16, t84 = 16
 procedure gatherData;
 var
   nextChannelIndex: byte;
@@ -131,17 +137,10 @@ var
   lowbyte, hibyte: byte;
   v1, v2: word;
 begin
-  // Aim for a timeout of ~ 4 seconds or at most 65535 counts
-  timeoutcount := word(uint32(timeout1) shr 16) shr (ADCSRA and $07);
-  if timeoutcount > 0 then
-    timeoutcount := $FFFE
+  if dsTriggerPositiveEdge in state then
+    v1 := 1023
   else
-    timeoutcount := uint32(timeout1) shr (ADCSRA and $07);
-
-  if trigger = cmdTriggerFalling then
-    v1 := 0
-  else
-    v1 := 1023;
+    v1 := 0;
 
   i := 0;
   nextChannelIndex := 0;
@@ -158,7 +157,7 @@ begin
     TWordAsBytes(v1).h := hibyte;
     TWordAsBytes(v1).l := lowbyte;
 
-    if (trigger = cmdTriggerOff) then
+    if not(dsTriggerSet in state) then
     begin
       TCNT1 := 0;
       Break;
@@ -168,10 +167,8 @@ begin
       databuf[dataOffset] := (TWordAsBytes(v2).h shl 6) or (TWordAsBytes(v2).l shr 2);
       databuf[dataOffset+1] := (TWordAsBytes(v2).l and 3) shl 6;
       i := 1;
-
       if uartDataWaiting then
         uartReceive;
-
       Break;
     end;
 
@@ -220,6 +217,7 @@ end;
 {$endif FPC_FLASHSIZE > 2048}
 
 // Read ADC and pack data buffer
+// Stack size AVR5 = ?, t85 = 12
 procedure gatherData8;
 var
   nextChannelIndex: byte;
@@ -228,17 +226,10 @@ var
   // to serve as a bit of protection against stack/global data smashing
   v1, v2: byte;
 begin
-  // Aim for a timeout of ~ 4 seconds or at most 65535 counts
-  timeoutcount := word(uint32(timeout1) shr 16) shr (ADCSRA and $07);
-  if timeoutcount > 0 then
-    timeoutcount := $FFFE
+  if dsTriggerPositiveEdge in state then
+    v1 := 255
   else
-    timeoutcount := uint32(timeout1) shr (ADCSRA and $07);
-
-  if trigger = cmdTriggerFalling then
-    v1 := 0
-  else
-    v1 := 255;
+    v1 := 0;
 
   i := dataOffset;
   nextChannelIndex := 0;
@@ -252,7 +243,7 @@ begin
     while ((ADCSRA and (1 shl ADSC)) > 0) do;
     v1 := ADCH;
 
-    if trigger = cmdTriggerOff then
+    if not(dsTriggerSet in state) then
     begin
       TCNT1 := 0;
       Break;
@@ -442,7 +433,7 @@ begin
         {$endif}
 
         // Trigger?
-        if trigger <> cmdTriggerOff then
+        if dsTriggerSet in state then
           Databuf[0] := Databuf[0] or triggerMask;
 
         // Active channels
@@ -483,14 +474,15 @@ begin
     // Set trigger options
     cmdTriggerOff:
       begin
-        trigger := cmdTriggerOff;
+        exclude(state, dsTriggerSet);
         triggerCheck := nil;
       end;
 
     cmdTriggerRising:
       begin
         uartTransmit(cmd);
-        trigger := cmdTriggerRising;
+        include(state, dsTriggerPositiveEdge);
+        include(state, dsTriggerSet);
         triggerCheck := @checkTriggerRising;
         cmd := uartReceive();
         triggerlevel := word(cmd) shl 2;
@@ -499,7 +491,8 @@ begin
     cmdTriggerFalling:
       begin
         uartTransmit(cmd);
-        trigger := cmdTriggerFalling;
+        exclude(state, dsTriggerPositiveEdge);
+        include(state, dsTriggerSet);
         triggerCheck := @checkTriggerFalling;
         cmd := uartReceive();
         triggerlevel := word(cmd) shl 2;
@@ -543,7 +536,7 @@ end;
 
 begin
   init();
-  while(true) do
+  while true do
     readSerialCmds();
 end.
 

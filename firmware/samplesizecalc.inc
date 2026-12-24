@@ -24,22 +24,22 @@
 
   // Global variables excluding data buffer
   {$if defined(CPUAVR5)}
-  GlobalVariables = 19;
+  GlobalVariables = 16;
   {$elseif defined(FPC_MCU_ATTINY25) or defined(FPC_MCU_ATTINY45) or defined(FPC_MCU_ATTINY85)}
-  GlobalVariables = 20;
-  {$elseif defined(FPC_MCU_ATTINY24) or defined(FPC_MCU_ATTINY44) or defined(FPC_MCU_ATTINY84)}
   GlobalVariables = 19;
+  {$elseif defined(FPC_MCU_ATTINY24) or defined(FPC_MCU_ATTINY44) or defined(FPC_MCU_ATTINY84)}
+  GlobalVariables = 20;
   {$else}
     {$error 'Unsupported controller specified, no predefined sample size calculated!'}
   {$endif}
 
   // Space required for stack
   {$if defined(CPUAVR5)}
-  MaxStackSize = 18;
-  {$elseif defined(FPC_MCU_ATTINY25) or defined(FPC_MCU_ATTINY45) or defined(FPC_MCU_ATTINY85)}
-  MaxStackSize = 34;
-  {$elseif defined(FPC_MCU_ATTINY24) or defined(FPC_MCU_ATTINY44) or defined(FPC_MCU_ATTINY84)}
-  MaxStackSize = 34;
+  MaxStackSize = 16;
+  {$elseif defined(FPC_MCU_ATTINY44) or defined(FPC_MCU_ATTINY45) or defined(FPC_MCU_ATTINY84) or defined(FPC_MCU_ATTINY85)}
+  MaxStackSize = 16 + 16;
+  {$elseif defined(FPC_MCU_ATTINY24) or defined(FPC_MCU_ATTINY25)}
+  MaxStackSize = 10 + 16;
   {$endif}
 
   // Space left for data buffer
@@ -51,6 +51,3 @@
 // Number of 10 bit samples to fit into buffer
   // 3 bytes per 2x 10 bit samples, plus 1 sample if 2 bytes are left
   NumSamples10bit = (NumSamples8bit div 3) * 2 + ((NumSamples8bit mod 3) shr 1);
-  // Actual 10 bit buffer size
-  //BufferSize10bit = (NumSamples10bit div 2)*3 + (NumSamples10bit and 1)*2 + 7;
-

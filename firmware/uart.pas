@@ -1,6 +1,7 @@
 unit uart;
 
 {$macro on}
+{$inline on}
 
 interface
 
@@ -132,6 +133,7 @@ const
 {$endif}
 
 {$if defined(FPC_MCU_ATTINY25) or defined(FPC_MCU_ATTINY45) or defined(FPC_MCU_ATTINY85)}
+// Stack size 14 + 2 (return address)
 procedure PCINT0; interrupt; public name 'PCINT0_ISR';
 {$elseif defined(FPC_MCU_ATTINY24) or defined(FPC_MCU_ATTINY44) or defined(FPC_MCU_ATTINY84)}
 procedure PCINT1; interrupt; public name 'PCINT1_ISR';
