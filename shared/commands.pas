@@ -39,7 +39,6 @@ const
   cmdSetADCVoltage_AREF   = $33;
   cmdSetADCVoltage_2_56   = $34;
   cmdHasADCVoltage_2_56   = cmdSetADCVoltage_2_56;
-  //cmdSetADCVoltage_2_56_cap   = $35;  // attinyx5: Decoupling cap on Aref pin (PB0)
 
   // Request size of data buffer
   cmdGetBufferSize        = $62; // 'b' = buffer size;
