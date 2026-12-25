@@ -7,7 +7,7 @@ interface
 uses
   Classes, SysUtils, FileUtil, Forms, Controls, Graphics, Dialogs, StdCtrls,
   ExtCtrls, ComCtrls, TAGraph, TASeries, TATransformations, TATools,
-  SerialThread, commands, LMessages, LCLIntf, Spin, EpikTimer, types;
+  SerialThread, commands, LMessages, LCLIntf, Spin, Menus, EpikTimer, types;
 
 type
   { TForm1 }
@@ -35,9 +35,19 @@ type
     LabelXlbl: TLabel;
     LabelY: TLabel;
     LabelYlbl: TLabel;
+    MainMenu1: TMainMenu;
+    DataMenuItem: TMenuItem;
+    SaveAsMenuItem: TMenuItem;
+    Separator1: TMenuItem;
+    MenuItemFiltering: TMenuItem;
+    FilterMenu3PointBox: TMenuItem;
+    FilterMenu3PointTriangle: TMenuItem;
+    FilterMenu5PointTriangle: TMenuItem;
+    FilterMenuNone: TMenuItem;
     Panel1: TPanel;
     ReferenceVoltageSelector: TComboBox;
     RunningCheck: TCheckBox;
+    SaveDialog1: TSaveDialog;
     SerialComboBox: TComboBox;
     SingleShotCheck: TCheckBox;
     StatusBar1: TStatusBar;
@@ -54,6 +64,7 @@ type
     procedure ChartToolset1DataPointCrosshairTool1Draw(
       ASender: TDataPointCrosshairTool);
     procedure connectButtonClick(Sender: TObject);
+    procedure SaveAsMenuItemClick(Sender: TObject);
     procedure SerialComboBoxDropDown(Sender: TObject);
     procedure SingleShotCheckChange(Sender: TObject);
     procedure RunningCheckChange(Sender: TObject);
@@ -67,7 +78,7 @@ type
     running: boolean;
     TimeFrame: double;
     buf: array of byte;
-    data: array of word;
+    data: array of TDoubleDynArray;
     AskForNewData: boolean;
     PreviousFrameTime: TimerData;
     epTimer: TEpikTimer;
@@ -84,6 +95,10 @@ type
     // Returns true on success
     function waitForCmdReply: boolean;
     procedure updateTriggerLimits;
+
+    function Filter3PointBox(var d: TDoubleDynArray): TDoubleDynArray;
+    function Filter3PointTriangle(var d: TDoubleDynArray): TDoubleDynArray;
+    function Filter5PointTriangle(var d: TDoubleDynArray): TDoubleDynArray;
   public
     { public declarations }
   end; 
@@ -318,6 +333,61 @@ begin
   end;
 end;
 
+procedure TForm1.SaveAsMenuItemClick(Sender: TObject);
+var
+  i, j: integer;
+  SL: TStringList;
+  s: string;
+begin
+  if Chart1.SeriesCount = 0 then
+    Exit;
+
+  if SaveDialog1.Execute then
+  begin
+    if FileExists(SaveDialog1.FileName) and
+      (MessageDlg('File '+SaveDialog1.FileName+' exists, overwrite?',
+         mtConfirmation, [mbOK, mbCancel], 0) <> mrOK) then
+      Exit;
+  end
+  else
+    Exit;
+
+  SL := TStringList.Create;
+  try
+    SL.Capacity := TLineSeries(Chart1.Series[i]).Count + 1;
+    for i := 0 to Chart1.SeriesCount-1 do
+    begin
+      s := 'time,'+TLineSeries(Chart1.Series[i]).Title;
+      if i = 0 then
+      begin
+        SL.Add(s);
+        if TLineSeries(Chart1.Series[i]).Count > 0 then
+          for j := 0 to TLineSeries(Chart1.Series[i]).Count-1 do
+          begin
+            s := Format('%g,%g', [TLineSeries(Chart1.Series[i]).XValue[j],
+                                  TLineSeries(Chart1.Series[i]).YValue[j]]);
+            SL.Add(s);
+          end;
+      end
+      else
+      begin
+        s := SL[0] + ','+s;
+        SL[0] := s;
+        if TLineSeries(Chart1.Series[i]).Count > 0 then
+          for j := 0 to TLineSeries(Chart1.Series[i]).Count-1 do
+          begin
+            s := SL[j+1] + Format(',%g,%g', [TLineSeries(Chart1.Series[i]).XValue[j],
+                                            TLineSeries(Chart1.Series[i]).YValue[j]]);
+            SL[j+1] := s;
+          end;
+      end
+    end;
+    SL.SaveToFile(SaveDialog1.FileName);
+  finally
+    SL.Free;
+  end;
+end;
+
 procedure TForm1.SerialComboBoxDropDown(Sender: TObject);
 begin
   SerialComboBox.Items.CommaText := GetSerialPortNames;
@@ -424,10 +494,10 @@ end;
 
 procedure TForm1.Processdata;
 var
-  i, j, yscale: integer;
+  i, j, k, yscale: integer;
   checksum, l, h, d: byte;
   t: dword;
-  delta: double;
+  delta, x: double;
   Vref, currentChannelCount: integer;
   tenBitData, triggered: boolean;
   newLineSeries: TLineSeries;
@@ -492,34 +562,92 @@ begin
     Chart1.Extent.YMax := Vref;
   end;
 
-  SetLength(data, numsamples);
+  SetLength(data, currentChannelCount);
+  if triggered and (currentChannelCount > 1) then
+  begin
+    // First 2 samples goes to first channel
+    k := (numsamples-1) div currentChannelCount;
+    j := (numsamples-1) mod currentChannelCount;
+  end
+  else
+  begin
+    k := numsamples div currentChannelCount;
+    j := numsamples mod currentChannelCount;
+  end;
 
-  if tenBitData then
-    for i := 0 to length(data)-1 do
+  for i := 0 to currentChannelCount-1 do
+  begin
+    if triggered and (currentChannelCount > 1) then
+    begin
+      if i = 0 then
+        SetLength(data[i], k+2)
+      else
+        if i <= j then
+          SetLength(data[i], k+1)
+        else
+          SetLength(data[i], k);
+    end
+    else
+      if (i+1) <= j then
+        SetLength(data[i], k+1)
+      else
+        SetLength(data[i], k);
+  end;
+
+  k := 0;
+  for i := 0 to numsamples-1 do
+  begin
+    if tenBitData then
     begin
       j := 3*(i shr 1) + (i mod 2) + dataOffset;
 
       h := buf[j];
       l := buf[j+1];
       if (i mod 2) = 0 then  // left adjusted
-      begin
-        t := h shl 2 + l shr 6;
-        data[i] := t;
-      end
+        t := h shl 2 + l shr 6
       else  // right adjusted
       begin
         t := (h and %00000011);
         t := t shl 8;
         t := t + l;
-        data[i] := t;
       end;
     end
-  else
-    for i := 0 to length(data)-1 do
+    else
+      t := buf[i + dataOffset];
+
+    if i = 0 then
+      data[0][0] := t
+    else if not triggered then
+      data[k][i div currentChannelCount] := t
+    else
     begin
-      j := i + dataOffset;
-      data[i] := buf[j];
+      if k = 0 then
+        data[0][(i-1) div currentChannelCount + 1] := t
+      else
+        data[k][(i-1) div currentChannelCount] := t
     end;
+
+    // Waiting for trigger condition gives two data points for the first channel
+    // So add the first two data points to the first series
+    if (i > 0) or not triggered or (currentChannelCount = 1) then
+      inc(k);
+
+    if k = currentChannelCount then
+      k := 0;
+  end;
+
+  if not FilterMenuNone.Checked then
+  begin
+    if FilterMenu3PointBox.Checked then
+      for i := 0 to length(data)-1 do
+        data[i] := Filter3PointBox(data[i])
+    else if FilterMenu3PointTriangle.Checked then
+      for i := 0 to length(data)-1 do
+        data[i] := Filter3PointTriangle(data[i])
+    else if FilterMenu5PointTriangle.Checked then
+      for i := 0 to length(data)-1 do
+        data[i] := Filter5PointTriangle(data[i]);
+  end;
 
   // Time frame in microseconds
   j := bufsize - 5;
@@ -545,20 +673,16 @@ begin
 
   delta := TimeFrame / (numsamples-1);
   j := 0;
-  for i := 0 to numsamples-1 do
+  for j := 0 to currentChannelCount-1 do
   begin
-    if Vref = 0 then
-      TLineSeries(Chart1.Series[j]).AddXY(delta*i, data[i])
-    else
-      TLineSeries(Chart1.Series[j]).AddXY(delta*i, data[i]*Vref/yscale);
-
-    // Waiting for trigger condition gives two data points for the first channel
-    // So add the first two data points to the first series
-    if (i > 0) or not triggered or (currentChannelCount = 1) then
-      inc(j);
-
-    if j = currentChannelCount then
-      j := 0;
+    for i := 0 to length(data[j])-1 do
+    begin
+      x := delta*(currentChannelCount*i + j);
+      if Vref = 0 then
+        TLineSeries(Chart1.Series[j]).AddXY(x, data[j, i])
+      else
+        TLineSeries(Chart1.Series[j]).AddXY(x, data[j, i]*Vref/yscale);
+    end;
   end;
 
   for j := 0 to currentChannelCount-1 do
@@ -778,6 +902,65 @@ begin
   // if the scale changed
   if oldMax <> TriggerLevelEdit.MaxValue then
     TriggerLevelEdit.Value := round(oldVal/oldMax * TriggerLevelEdit.MaxValue);
+end;
+
+function TForm1.Filter3PointBox(var d: TDoubleDynArray): TDoubleDynArray;
+var
+  i, len: integer;
+begin
+  len := length(d);
+  if len < 3 then
+  begin
+    Result := d;
+    Exit;
+  end;
+
+  SetLength(Result, len);
+  // Use edge clamping
+  Result[0] := (2*d[0] + d[1]) / 3;
+  for i := 1 to len-2 do
+    Result[i] := (d[i-1] + d[i] + d[i+1]) / 3;
+  Result[len-1] := (2*d[len-1] + d[len-2]) / 3;
+end;
+
+function TForm1.Filter3PointTriangle(var d: TDoubleDynArray): TDoubleDynArray;
+var
+  i, len: integer;
+begin
+  len := length(d);
+  if len < 3 then
+  begin
+    Result := d;
+    Exit;
+  end;
+
+  SetLength(Result, len);
+  // Use edge clamping
+  Result[0] := (3*d[0] + d[1]) / 4;
+  for i := 1 to len-2 do
+    Result[i] := (d[i-1] + 2*d[i] + d[i+1]) / 4;
+  Result[len-1] := (3*d[len-1] + d[len-2]) / 4;
+end;
+
+function TForm1.Filter5PointTriangle(var d: TDoubleDynArray): TDoubleDynArray;
+var
+  i, len: integer;
+begin
+  len := length(d);
+  if len < 5 then
+  begin
+    Result := d;
+    Exit;
+  end;
+
+  SetLength(Result, len);
+  // Use edge clamping
+  Result[0] := (6*d[0] + 2*d[1] + d[2]) / 9;
+  Result[1] := (3*d[0] + 3*d[1] + 2*d[2] + d[3]) / 9;
+  for i := 2 to len-3 do
+    Result[i] := (d[i-2] + 2*d[i-1] + 3*d[i] + 2*d[i+1] + d[i+2]) / 9;
+  Result[len-2] := (d[len-4] + 2*d[len-3] + 3*d[len-2] + 3*d[len-1]) / 9;
+  Result[len-1] := (d[len-3] + 2*d[len-2] + 6*d[len-1]) / 9;
 end;
 
 end.
